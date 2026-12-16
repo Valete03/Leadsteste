@@ -1,0 +1,10 @@
+const fs = require('fs');
+const head = fs.readFileSync('index.html','utf8');
+const keep = fs.readFileSync('_keep.txt','utf8');
+const tail = fs.readFileSync('_tail.txt','utf8');
+const mainNew = fs.readFileSync('_main.html','utf8');
+const mainStart = head.indexOf('  <main>');
+const prefix = head.slice(0, mainStart);
+const output = prefix + mainNew + "\n" + keep + tail;
+fs.writeFileSync('index.html', output, 'utf8');
+console.log('rebuilt', output.length);

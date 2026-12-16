@@ -1,0 +1,529 @@
+  <!-- =========================================================
+       RODAPÉ
+  ========================================================== -->
+  <footer class="border-t border-borderDark bg-obsidian pt-12 pb-24 md:pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <!-- Logótipo SVG N² & Identificação -->
+      <div class="flex items-center gap-3">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 102V20H37L73 76V46C73 35.5 79.5 28 89 27.5" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M35 102V54L69 102H88V48" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <line x1="14" y1="102" x2="39" y2="102" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="square"/>
+          <path d="M81 30C81 19.5 89 13 100 13C110.5 13 117 19.2 117 27.8C117 34.5 112.8 39.5 103.5 45.2L94.5 50.8H117.5V60H80.5V51.8L96.8 41.2C103.2 37 106.2 33.4 106.2 28.4C106.2 24.2 103.4 21.6 99.2 21.6C94.6 21.6 91.6 24.8 91.6 30H81Z" fill="#C9A45C"/>
+        </svg>
+        <div class="text-left">
+          <p class="font-display font-bold text-sm text-white">Uma iniciativa N².</p>
+          <p class="text-xs text-mutedText">© 2026 N². Todos os direitos reservados.</p>
+        </div>
+      </div>
+
+      <!-- Link Política de Privacidade -->
+      <div>
+        <button type="button" id="open-privacy-btn" class="text-xs sm:text-sm text-mutedText hover:text-gold underline underline-offset-4 transition-colors focus:outline-none">
+          Política de Privacidade
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CTA FIXO INFERIOR APENAS NO MOBILE (<768px)
+  ========================================================== -->
+  <div id="mobile-sticky-cta" class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-obsidian/95 backdrop-blur-md border-t border-borderDark transition-all duration-300 translate-y-0 opacity-100">
+    <a href="#inscricao" data-scroll-cta class="w-full py-3.5 px-5 bg-gold active:bg-gold-hover text-obsidian font-display font-extrabold text-xs tracking-wider uppercase rounded flex items-center justify-center gap-2 shadow-lg">
+      <span>RESERVAR O MEU LUGAR</span>
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- =========================================================
+       MODAL DISCRETO: POLÍTICA DE PRIVACIDADE
+  ========================================================== -->
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="bg-surface border border-borderDark rounded-xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-borderDark pb-4 mb-4">
+        <h3 id="privacy-modal-title" class="font-display font-bold text-lg text-white uppercase">
+          Política de Privacidade — N²
+        </h3>
+        <button type="button" id="close-privacy-btn" class="text-mutedText hover:text-white p-1 rounded focus:outline-none" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-mutedText leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
+        <p>
+          A <strong class="text-white">N²</strong> respeita a privacidade e a segurança dos dados pessoais e empresariais fornecidos pelos participantes da <strong class="text-white">Imersão N²</strong>.
+        </p>
+        <p>
+          <strong class="text-white">1. Finalidade da Recolha:</strong> Os dados recolhidos (nome completo, contacto de WhatsApp, nome da empresa, sector de actividade e faixa de faturamento) destinam-se exclusivamente ao registo, confirmação de vaga e envio de comunicações directas relacionadas com a Imersão N².
+        </p>
+        <p>
+          <strong class="text-white">2. Armazenamento e Segurança:</strong> As informações são armazenadas de forma segura em infraestrutura encriptada (Google Firebase Firestore) com controlo estrito de acesso, não sendo vendidas, cedidas ou partilhadas com terceiros para fins comerciais alheios à N².
+        </p>
+        <p>
+          <strong class="text-white">3. Direitos do Titular:</strong> Poderá solicitar a actualização ou eliminação dos seus dados a qualquer momento através do contacto oficial da equipa N² no WhatsApp.
+        </p>
+      </div>
+      <div class="mt-6 pt-4 border-t border-borderDark flex justify-end">
+        <button type="button" id="accept-privacy-btn" class="px-5 py-2.5 bg-gold hover:bg-gold-hover text-obsidian font-display font-bold text-xs uppercase tracking-wider rounded transition-colors">
+          Compreendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT PURO (ES MODULES + FIREBASE SDK v13.4.0)
+  ========================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    // 1. Configuração Firebase fornecida
+    const firebaseConfig = {
+      apiKey: "AIzaSyDJxMEGKArvnwTTLYPrdhyfWweJcXmzYT8",
+      authDomain: "buyeasy-4bcab.firebaseapp.com",
+      projectId: "buyeasy-4bcab",
+      storageBucket: "buyeasy-4bcab.firebasestorage.app",
+      messagingSenderId: "475090934882",
+      appId: "1:475090934882:web:db756ab63ab9e14d89053b"
+    };
+
+    // Número oficial de WhatsApp da N² (formato internacional, sem + e sem espaços).
+    // Pode ser sobrescrito via window.N2_WHATSAPP_NUMBER antes deste script.
+    const N2_WHATSAPP_NUMBER = (window.N2_WHATSAPP_NUMBER || "258879217234").replace(/\D/g, "");
+
+    // Inicializar Firebase e Firestore
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    /**
+     * Função reutilizável para registar inscrições no Firebase Firestore
+     * Colecção: inscricoes_imersao
+     */
+    async function registarInscricaoImersao(dados) {
+      return await addDoc(collection(db, "inscricoes_imersao"), {
+        nomeCompleto: dados.nomeCompleto,
+        whatsapp: dados.whatsapp,
+        empresa: dados.empresa,
+        sector: dados.sector,
+        faturamento: dados.faturamento,
+        origem: "Landing Page Imersão N2",
+        estado: "Novo",
+        createdAt: serverTimestamp()
+      });
+    }
+
+    // 2. Referências DOM do Formulário
+    const form = document.getElementById("imersao-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const submitBtnText = document.getElementById("submit-btn-text");
+    const submitBtnSpinner = document.getElementById("submit-btn-spinner");
+    const errorBanner = document.getElementById("form-error-banner");
+    const errorMessageEl = document.getElementById("form-error-message");
+    const successState = document.getElementById("form-success-state");
+    const submitFeedback = document.getElementById("submit-feedback");
+    const whatsappFallbackLink = document.getElementById("whatsapp-fallback-link");
+
+    const fields = {
+      nomeCompleto: document.getElementById("nomeCompleto"),
+      indicativo: document.getElementById("indicativo"),
+      whatsapp: document.getElementById("whatsapp"),
+      empresa: document.getElementById("empresa"),
+      sector: document.getElementById("sector"),
+      faturamento: document.getElementById("faturamento")
+    };
+
+    const errorEls = {
+      nomeCompleto: document.getElementById("error-nomeCompleto"),
+      whatsapp: document.getElementById("error-whatsapp"),
+      empresa: document.getElementById("error-empresa"),
+      sector: document.getElementById("error-sector"),
+      faturamento: document.getElementById("error-faturamento")
+    };
+
+    let isSubmitting = false;
+    let lastSubmissionSignature = "";
+    let lastSubmissionAt = 0;
+
+    // 3. Utilitários de Validação e UI
+    function setFieldError(fieldKey, message) {
+      const errorEl = errorEls[fieldKey];
+      const inputEl = fields[fieldKey];
+      if (!errorEl || !inputEl) return;
+
+      if (message) {
+        errorEl.textContent = message;
+        errorEl.classList.remove("hidden");
+        if (fieldKey === "whatsapp") {
+          inputEl.parentElement.classList.add("border-red-500");
+          inputEl.parentElement.classList.remove("border-borderDark");
+        } else {
+          inputEl.classList.add("border-red-500");
+          inputEl.classList.remove("border-borderDark");
+        }
+      } else {
+        errorEl.textContent = "";
+        errorEl.classList.add("hidden");
+        if (fieldKey === "whatsapp") {
+          inputEl.parentElement.classList.remove("border-red-500");
+          inputEl.parentElement.classList.add("border-borderDark");
+        } else {
+          inputEl.classList.remove("border-red-500");
+          inputEl.classList.add("border-borderDark");
+        }
+      }
+    }
+
+    function validarFormulario() {
+      let isValid = true;
+
+      // Nome completo
+      const nome = fields.nomeCompleto.value.trim();
+      if (nome.length < 3 || !nome.includes(" ")) {
+        setFieldError("nomeCompleto", "Por favor, introduza o seu nome e apelido.");
+        isValid = false;
+      } else {
+        setFieldError("nomeCompleto", "");
+      }
+
+      // Indicativo + WhatsApp
+      let indicativo = fields.indicativo.value.trim();
+      if (!indicativo.startsWith("+")) {
+        indicativo = "+" + indicativo.replace(/\D/g, "");
+      }
+      const rawPhone = fields.whatsapp.value.replace(/\D/g, "");
+
+      if (!/^\+\d{1,4}$/.test(indicativo)) {
+        setFieldError("whatsapp", "Indique um código de país válido (ex: +258).");
+        isValid = false;
+      } else if (indicativo === "+258" && !/^8[2-7]\d{7}$/.test(rawPhone)) {
+        setFieldError("whatsapp", "Introduza um número de Moçambique válido com 9 dígitos (ex: 84 123 4567).");
+        isValid = false;
+      } else if (rawPhone.length < 7 || rawPhone.length > 15) {
+        setFieldError("whatsapp", "Introduza um número de WhatsApp válido.");
+        isValid = false;
+      } else {
+        setFieldError("whatsapp", "");
+      }
+
+      // Nome da empresa
+      const empresa = fields.empresa.value.trim();
+      if (empresa.length < 2) {
+        setFieldError("empresa", "Por favor, indique o nome da sua empresa.");
+        isValid = false;
+      } else {
+        setFieldError("empresa", "");
+      }
+
+      // Sector
+      const sector = fields.sector.value;
+      if (!sector) {
+        setFieldError("sector", "Seleccione o sector de actividade da empresa.");
+        isValid = false;
+      } else {
+        setFieldError("sector", "");
+      }
+
+      // Faturamento
+      const faturamento = fields.faturamento.value;
+      if (!faturamento) {
+        setFieldError("faturamento", "Seleccione a faixa de faturamento mensal aproximado.");
+        isValid = false;
+      } else {
+        setFieldError("faturamento", "");
+      }
+
+      return {
+        isValid,
+        dados: {
+          nomeCompleto: nome,
+          whatsapp: `${indicativo}${rawPhone}`,
+          empresa,
+          sector,
+          faturamento
+        }
+      };
+    }
+
+    // Limpar erros em tempo real ao digitar/alterar
+    Object.keys(fields).forEach((key) => {
+      const el = fields[key];
+      const targetKey = key === "indicativo" ? "whatsapp" : key;
+      el.addEventListener("input", () => setFieldError(targetKey, ""));
+      el.addEventListener("change", () => setFieldError(targetKey, ""));
+    });
+
+    // Controlo de estado de loading
+    function setLoadingState(loading) {
+      isSubmitting = loading;
+      submitBtn.disabled = loading;
+      form.setAttribute("aria-busy", loading ? "true" : "false");
+      if (loading) {
+        submitBtnText.textContent = "A PROCESSAR INSCRIÇÃO...";
+        submitBtnSpinner.classList.remove("hidden");
+      } else {
+        submitBtnText.textContent = "CONFIRMAR A MINHA INSCRIÇÃO";
+        submitBtnSpinner.classList.add("hidden");
+      }
+    }
+
+    function construirMensagemWhatsApp(dados) {
+      return [
+        "Olá, equipa N²! Acabei de preencher o formulário de inscrição para a Imersão N².",
+        "",
+        "Gostaria de confirmar a minha inscrição.",
+        "",
+        "*Os meus dados:*",
+        `- Nome: ${dados.nomeCompleto}`,
+        `- Contacto: ${dados.whatsapp}`,
+        `- Empresa: ${dados.empresa}`,
+        `- Área de actividade: ${dados.sector}`,
+        `- Faturamento mensal aproximado: ${dados.faturamento}`,
+        "",
+        "Aguardo as próximas orientações para garantir a minha participação."
+      ].join("\n");
+    }
+
+    function construirUrlWhatsApp(dados) {
+      if (!N2_WHATSAPP_NUMBER || N2_WHATSAPP_NUMBER.length < 8) {
+        throw new Error("whatsapp-number-missing");
+      }
+      const mensagem = construirMensagemWhatsApp(dados);
+      return `https://wa.me/${N2_WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
+    }
+
+    function abrirWhatsAppComDados(dados) {
+      const url = construirUrlWhatsApp(dados);
+      whatsappFallbackLink.href = url;
+      whatsappFallbackLink.classList.remove("hidden");
+      const win = window.open(url, "_blank", "noopener");
+      if (!win) {
+        window.location.href = url;
+      }
+    }
+
+    // Submissão do formulário
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      errorBanner.classList.add("hidden");
+      submitFeedback.classList.add("hidden");
+      submitFeedback.textContent = "";
+
+      const { isValid, dados } = validarFormulario();
+
+      if (!isValid) {
+        const firstError = form.querySelector("p.text-red-400:not(.hidden)");
+        if (firstError) {
+          firstError.parentElement.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
+      // Prevenção simples de submissões duplicadas acidentais (duplo clique / repetição imediata)
+      const assinatura = JSON.stringify(dados);
+      const agora = Date.now();
+      if (assinatura === lastSubmissionSignature && (agora - lastSubmissionAt) < 120000) {
+        submitFeedback.textContent = "Esta inscrição já foi registada há instantes. Pode confirmar pelo WhatsApp usando o botão abaixo.";
+        submitFeedback.classList.remove("hidden");
+        form.classList.add("hidden");
+        successState.classList.remove("hidden");
+        try { whatsappFallbackLink.href = construirUrlWhatsApp(dados); whatsappFallbackLink.classList.remove("hidden"); } catch (_) {}
+        successState.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      setLoadingState(true);
+
+      try {
+        // Gravar no Firebase Firestore e aguardar confirmação real
+        await registarInscricaoImersao(dados);
+
+        lastSubmissionSignature = assinatura;
+        lastSubmissionAt = Date.now();
+
+        // Só exibe sucesso APÓS confirmação efectiva do Firestore
+        form.classList.add("hidden");
+        errorBanner.classList.add("hidden");
+        successState.classList.remove("hidden");
+        successState.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        submitFeedback.textContent = "Dados registados com sucesso. A abrir o WhatsApp para confirmar a sua inscrição...";
+        submitFeedback.classList.remove("hidden");
+
+        // Redirecionar para WhatsApp apenas depois do registo confirmado
+        setTimeout(() => {
+          try {
+            abrirWhatsAppComDados(dados);
+          } catch (waErr) {
+            console.error("Falha ao abrir WhatsApp:", waErr);
+            submitFeedback.textContent = "Dados registados com sucesso. Não foi possível abrir o WhatsApp automaticamente. Por favor, contacte a equipa N² pelo WhatsApp.";
+            submitFeedback.classList.remove("hidden");
+          }
+        }, 900);
+      } catch (err) {
+        console.error("Erro ao guardar inscrição no Firestore:", err.code || "unknown-error", err.message || err);
+
+        if (err.code === "permission-denied" || err.code === "unauthenticated") {
+          errorMessageEl.textContent = `Permissão negada pelo Firestore (${err.code}). Verifique na consola do Firebase se as Regras de Segurança da coleção "inscricoes_imersao" permitem criação pública (allow create). Os seus dados foram mantidos.`;
+        } else {
+          const detalheErro = err.code ? ` (${err.code})` : "";
+          errorMessageEl.textContent = `Ocorreu uma falha de comunicação ao registar os seus dados${detalheErro}. Por isso, o WhatsApp não foi aberto. Por favor, tente novamente. Os campos preenchidos foram mantidos.`;
+        }
+
+        errorBanner.classList.remove("hidden");
+        errorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+      } finally {
+        setLoadingState(false);
+      }
+    });
+
+    // 4. Scroll Suave para todos os CTAs
+    document.querySelectorAll("[data-scroll-cta]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const targetId = btn.getAttribute("href");
+        if (targetId && targetId.startsWith("#")) {
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            setTimeout(() => {
+              if (!fields.nomeCompleto.disabled && !form.classList.contains("hidden")) {
+                fields.nomeCompleto.focus({ preventScroll: true });
+              }
+            }, 650);
+          }
+        }
+      });
+    });
+
+    // 5. Ocultar CTA Fixo Mobile quando a secção #inscricao estiver visível
+    const mobileStickyCta = document.getElementById("mobile-sticky-cta");
+    const inscricaoSection = document.getElementById("inscricao");
+
+    if (mobileStickyCta && inscricaoSection && "IntersectionObserver" in window) {
+      const formObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              mobileStickyCta.classList.add("translate-y-full", "opacity-0", "pointer-events-none");
+              mobileStickyCta.classList.remove("translate-y-0", "opacity-100");
+            } else {
+              mobileStickyCta.classList.remove("translate-y-full", "opacity-0", "pointer-events-none");
+              mobileStickyCta.classList.add("translate-y-0", "opacity-100");
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      formObserver.observe(inscricaoSection);
+    }
+
+    // 6. Animações Subtis de Entrada (Fade Up)
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      );
+      document.querySelectorAll(".fade-up").forEach((el) => revealObserver.observe(el));
+    } else {
+      document.querySelectorAll(".fade-up").forEach((el) => el.classList.add("is-visible"));
+    }
+
+    // 7. Modal Política de Privacidade
+    const privacyModal = document.getElementById("privacy-modal");
+    const openPrivacyBtn = document.getElementById("open-privacy-btn");
+    const closePrivacyBtn = document.getElementById("close-privacy-btn");
+    const acceptPrivacyBtn = document.getElementById("accept-privacy-btn");
+
+    const toggleModal = (show) => {
+      if (show) {
+        privacyModal.classList.remove("hidden");
+      } else {
+        privacyModal.classList.add("hidden");
+      }
+    };
+
+    openPrivacyBtn.addEventListener("click", () => toggleModal(true));
+    closePrivacyBtn.addEventListener("click", () => toggleModal(false));
+    acceptPrivacyBtn.addEventListener("click", () => toggleModal(false));
+    privacyModal.addEventListener("click", (e) => {
+      if (e.target === privacyModal) toggleModal(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !privacyModal.classList.contains("hidden")) {
+        toggleModal(false);
+      }
+    });
+
+    // 8. FAQ accordion (acessível e simples)
+    document.querySelectorAll(".faq-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const content = item.querySelector(".faq-content");
+        const icon = item.querySelector(".faq-icon");
+        const isOpen = !content.classList.contains("hidden");
+
+        document.querySelectorAll(".faq-item").forEach((other) => {
+          if (other === item) return;
+          other.querySelector(".faq-content").classList.add("hidden");
+          other.querySelector(".faq-icon").classList.remove("rotate-180");
+          other.querySelector(".faq-toggle").setAttribute("aria-expanded", "false");
+        });
+
+        content.classList.toggle("hidden", isOpen);
+        icon.classList.toggle("rotate-180", !isOpen);
+        btn.setAttribute("aria-expanded", String(!isOpen));
+      });
+      btn.setAttribute("aria-expanded", "false");
+    });
+  </script>
+
+  <!--
+  =====================================================================
+  REGRAS DE SEGURANÇA FIRESTORE RECOMENDADAS (firestore.rules):
+  =====================================================================
+  rules_version = '2';
+  service cloud.firestore {
+    match /databases/{database}/documents {
+      match /inscricoes_imersao/{docId} {
+        // Permite apenas criação pública com validação estrita dos campos
+        allow create: if request.resource.data.keys().hasAll([
+            'nomeCompleto', 'whatsapp', 'empresa', 'sector', 'faturamento', 'origem', 'estado', 'createdAt'
+          ])
+          && request.resource.data.keys().size() == 8
+          && request.resource.data.nomeCompleto is string
+          && request.resource.data.nomeCompleto.size() >= 3
+          && request.resource.data.nomeCompleto.size() <= 120
+          && request.resource.data.whatsapp is string
+          && request.resource.data.whatsapp.matches('^\\+[0-9]{8,16}$')
+          && request.resource.data.empresa is string
+          && request.resource.data.empresa.size() >= 2
+          && request.resource.data.empresa.size() <= 120
+          && request.resource.data.sector in ['Comércio', 'Imobiliário', 'Construção', 'Prestação de serviços', 'Indústria', 'Outro']
+          && request.resource.data.faturamento in ['Menos de 50.000 MT', '50.000 a 100.000 MT', '100.000 a 300.000 MT', '300.000 a 500.000 MT', 'Mais de 500.000 MT']
+          && request.resource.data.origem == 'Landing Page Imersão N2'
+          && request.resource.data.estado == 'Novo'
+          && request.resource.data.createdAt == request.time;
+
+        // Bloqueia leitura, edição e eliminação pública
+        allow read, update, delete: if false;
+      }
+    }
+  }
+  =====================================================================
+  -->
+</body>
+</html>
